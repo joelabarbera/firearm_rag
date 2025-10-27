@@ -1,25 +1,3 @@
-"""from langchain_core.messages import HumanMessage
-from rag.graph_flow import graph 
-
-if __name__ == "__main__":
-    user_question = "Is a Ruger Mini-14 Ranch Rifle with fixed stock and 5-round magazine legal in NYC?"
-
-    # Initial state for LangGraph
-    state = {
-        "question": user_question,
-        "docs": [],
-        "context": "",
-        "messages": [HumanMessage(content=user_question)]
-    }
-
-    # Run the graph
-    final = graph.invoke(state)
-
-    print("\n──────────────────────────────")
-    print(" Final Answer:")
-    print(final["messages"][-1].content)
-    print("──────────────────────────────\n")
-"""
 
 # main.py
 import os
@@ -47,7 +25,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# --------- Models for request / response ---------
+#  Models for request / response
 class Question(BaseModel):
     question: str
 
@@ -55,7 +33,7 @@ class Answer(BaseModel):
     answer: str
 
 
-# --------- Core RAG Runner ---------
+#  Core RAG Runner 
 def run_graph_for_question(user_question: str) -> str:
     """Runs the LangGraph agent and ensures we always return a final answer string."""
     # Initial state
@@ -87,7 +65,7 @@ def run_graph_for_question(user_question: str) -> str:
     return str(getattr(last_msg, "content", last_msg))
 
 
-# --------- API Endpoint ---------
+#  API Endpoint
 @app.post("/ask", response_model=Answer)
 def ask(q: Question):
     """Frontend calls this endpoint with a firearm/legal question."""
@@ -99,7 +77,7 @@ def ask(q: Question):
         return {"answer": f"Server error: {e}"}
 
 
-# --------- Serve Frontend ---------
+#  Serve Frontend 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
 
