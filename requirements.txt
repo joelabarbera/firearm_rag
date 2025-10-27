@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+langchain
+langchain-community
+langchain-openai
+langchain-chroma
+langgraph
+pypdf
+duckduckgo-search
+tqdm
+openai
+pdf2image
+pytesseract
+Pillow
+chromadb
+ddgs

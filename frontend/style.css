@@ -1,0 +1,73 @@
+/* frontend/style.css */
+
+body {
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.card {
+  background: #1e293b;
+  border-radius: 1rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  padding: 1.5rem;
+  width: min(500px, 90vw);
+  display: grid;
+  gap: 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+label {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+textarea {
+  width: 100%;
+  min-height: 90px;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+button {
+  background: #3b82f6;
+  border: none;
+  border-radius: 0.5rem;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.answer {
+  background: #0f172a;
+  border-radius: 0.5rem;
+  border: 1px solid #475569;
+  min-height: 100px;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
